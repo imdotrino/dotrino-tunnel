@@ -1,0 +1,8 @@
+{
+  "release": {
+    "tags": {
+      "v": "lib"
+    },
+    "check": "cd lib && npm ci && (cd ../server && npm ci && npm run type-check) && npm run type-check && npm test && npx --yes @dotrino/roadmap@latest check"
+  }
+}
