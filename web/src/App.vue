@@ -245,7 +245,7 @@ onUnmounted(() => { closed = true; try { ws?.close() } catch {} })
         </div>
       </div>
 
-      <p class="cli">{{ t.cli }} <code class="inline">npx @dotrino/tunnel 3000</code></p>
+      <p class="cli">{{ t.cli }} <code class="inline">npx --@dotrino:registry=https://dotrino-deps.s3.amazonaws.com/npm/ @dotrino/tunnel 3000</code></p>
       <p class="cli">{{ t.cliNoNode }}
         <code class="inline">curl -fsSL https://install.dotrino.com/install.sh | sh -s -- @dotrino/tunnel 3000</code></p>
       <p class="privacy">{{ t.privacy }}</p>

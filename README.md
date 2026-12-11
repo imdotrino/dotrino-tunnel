@@ -24,6 +24,12 @@ request/response (1 MB para agentes anteriores a 0.5.0); 30 s sin datos cortan e
 ### 1) Librería de Node + CLI — [`@dotrino/tunnel`](./lib)
 Expón un puerto/handler local desde código o terminal.
 
+Los paquetes `@dotrino/*` no están en npmjs: salen del registro de Dotrino. Díselo a npm una vez por máquina:
+
+```bash
+npm config set @dotrino:registry https://dotrino-deps.s3.amazonaws.com/npm/
+```
+
 ```sh
 npx @dotrino/tunnel 3000                          # sin bóveda: crea su identidad la 1.ª vez
 npx @dotrino/tunnel enroll                        # opcional: lo pasa a tu cuenta (dirección nueva)

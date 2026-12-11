@@ -12,6 +12,12 @@ aparato (`--name`).
 
 ## CLI
 
+Los paquetes `@dotrino/*` no están en npmjs: salen del registro de Dotrino. Díselo a npm una vez por máquina:
+
+```bash
+npm config set @dotrino:registry https://dotrino-deps.s3.amazonaws.com/npm/
+```
+
 ```sh
 npx @dotrino/tunnel 3000                       # expone http://localhost:3000 (sin bóveda)
 npx @dotrino/tunnel http://localhost:8080/api  # expone esa URL local
