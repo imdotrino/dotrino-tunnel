@@ -110,6 +110,15 @@ const server = http.createServer(async (req, res) => {
     return json(res, 200, { ok: true, tunnels: tunnels.size, ts: Date.now() })
   }
 
+  // Metadatos de OAuth de un túnel (RFC 8414 y RFC 9728): el cliente los busca insertando
+  // `/.well-known/<nombre>` ANTES de la ruta del emisor, o sea en la raíz del relay
+  // (`/.well-known/oauth-authorization-server/<llave>/…`). Se le pasan al túnel de esa llave
+  // como `/.well-known/<nombre>/…`. Lo usa @dotrino/mcp: sin esto un conector OAuth no
+  // encuentra su servidor de autorización.
+  if (first === '.well-known' && segs.length >= 3 && KEY_RE.test(segs[2]) && tunnels.has(segs[2])) {
+    return handleTunnelRequest(req, res, segs[2], '/.well-known/' + segs[1] + (segs.length > 3 ? '/' + segs.slice(3).join('/') : '') + (url.search || ''))
+  }
+
   // ¿Es una request de túnel? primer segmento = llave registrada.
   if (first && KEY_RE.test(first) && tunnels.has(first)) {
     return handleTunnelRequest(req, res, first, '/' + segs.slice(1).join('/') + (url.search || ''))
