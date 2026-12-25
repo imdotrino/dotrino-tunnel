@@ -1,6 +1,6 @@
 {
   "name": "@dotrino/tunnel",
-  "version": "0.5.7",
+  "version": "0.6.0",
   "type": "module",
   "description": "Túnel reverso autohospedado del ecosistema Dotrino: expón un puerto/servicio local en una URL pública. Lib + CLI.",
   "keywords": [
@@ -35,16 +35,16 @@
     "node": ">=18"
   },
   "dependencies": {
-    "@dotrino/identity": "0.137.0",
-    "@dotrino/proxy-client": "0.45.3",
-    "@dotrino/remote-agent": "0.30.0",
-    "@dotrino/store": "0.13.0",
+    "@dotrino/identity": "0.147.0",
+    "@dotrino/proxy-client": "0.85.0",
+    "@dotrino/remote-agent": "0.72.1",
+    "@dotrino/store": "0.15.2",
     "@dotrino/update": "0.19.0",
-    "@dotrino/vault": "0.115.0",
+    "@dotrino/vault": "0.135.0",
     "ws": "8.18.0"
   },
   "scripts": {
-    "test": "node --test --test-timeout 20000 --test-force-exit test/*.test.mjs",
+    "test": "node --import ./test/offline.mjs --test --test-timeout 60000 --test-force-exit test/*.test.mjs",
     "type-check": "tsc --noEmit"
   },
   "devDependencies": {

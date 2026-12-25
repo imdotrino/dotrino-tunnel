@@ -24,7 +24,7 @@ export default defineConfig({
       manifest: {
         name: 'Dotrino Tunnel — túnel reverso',
         short_name: 'Dotrino Tunnel',
-        description: 'Expón un puerto local en una URL pública e inspecciona las requests. Túnel reverso autohospedado.',
+        description: 'Expón un puerto local en una URL pública y mira en vivo lo que llega. Lo que expones sigue corriendo en tu propia máquina.',
         lang: 'es',
         start_url: '/',
         scope: '/',

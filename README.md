@@ -8,8 +8,8 @@ las reenvía por WebSocket a tu **agente** (tu máquina o el navegador); la resp
 vuelve al cliente. Autohospedado y parte del ecosistema.
 
 **Cada túnel es un aparato con su propia llave**, y la dirección pública sale de ella:
-nadie la elige. **No hace falta bóveda**: la primera vez el túnel genera su identidad (sus
-llaves y un acta autofirmada, una cuenta de un solo aparato). Si después lo emparejas con
+nadie la elige. **No hace falta bóveda**: la primera vez el túnel crea su propia cuenta, con
+él como único aparato (esa vez necesita llegar al proxio de Dotrino; después ya no). Si después lo emparejas con
 tu bóveda (`enroll`), entra a tu cuenta con **una llave nueva** y otra dirección: una
 llave vive en una sola cuenta.
 Para atenderla, el agente firma un reto del relay con esa llave y trae la cadena del acta
@@ -74,7 +74,9 @@ Dos cosas que hay que saber:
   Si cambias `PORT`, cambia también ahí.
 
 Actualizar: `git pull`, `npm ci && npm run build` en `web/`, `npm ci` en `server/` y `pm2 restart dotrino-tunnel`.
-- **`lib/`** — el paquete npm `@dotrino/tunnel` (lib + CLI).
+- **`lib/`** — el paquete npm `@dotrino/tunnel` (lib + CLI). `npm test` no sale de la máquina
+  (`test/offline.mjs`): levanta el relay de este repo y, para las pruebas de la cuenta del túnel,
+  el proxio del repo hermano `../dotrino-proxy`; sin él, esas se saltan.
 - **`web/`** — la web de testing (Vite + Vue), se construye y la sirve el relay.
 
 ## Arquitectura

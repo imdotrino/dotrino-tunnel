@@ -4,8 +4,9 @@ Túnel reverso autohospedado del ecosistema [Dotrino](https://dotrino.com).
 Expón un puerto o servicio local en una URL pública — como código o como CLI.
 
 **Cada túnel es un aparato con su propia llave**, y su dirección sale de ella: nadie puede
-elegir la dirección de otro ni atenderla. **No hace falta bóveda**: la primera vez genera su
-identidad (llaves + acta autofirmada). Emparejarlo después con tu bóveda lo pasa a tu
+elegir la dirección de otro ni atenderla. **No hace falta bóveda**: la primera vez crea su
+propia cuenta, con él como único aparato, y para eso necesita llegar al proxio (después ya no).
+Nadie más puede entrar en esa cuenta: su contraseña es al azar y no se guarda. Emparejarlo después con tu bóveda lo pasa a tu
 cuenta con **una llave nueva**, así que la dirección cambia: una llave vive en una sola
 cuenta. Para un segundo túnel, otro
 aparato (`--name`).
@@ -68,6 +69,7 @@ t.close()
 | `target` | número (puerto), URL string, o función `(req) => { status, headers, body }`. Por defecto `3000`. |
 | `name` / `dir` | qué aparato (`~/.dotrino/agent/tunnel/<name>`, o una carpeta). |
 | `identity` | en vez del enlace del disco: cualquier objeto con `me.publickey` y un `signData` que devuelva la cadena del acta. |
+| `proxyUrl` | proxio con el que se crea la cuenta propia (`--proxy` en la CLI). Por defecto `wss://proxy.dotrino.com`. |
 | `server` | relay a usar. Por defecto `https://r.dotrino.com`. |
 | `cors` | añade CORS a las respuestas (`'*'` o un origen). |
 | `onReady(url)` / `onRequest(req)` | callbacks opcionales. |
@@ -78,7 +80,10 @@ t.close()
 `req` = `{ method, path, headers, body }` (body es `Buffer|null`).
 
 Errores con `code`: `TUNNEL_NO_CHAIN` (la bóveda no contestó y no
-hay cadena guardada), `TUNNEL_KEY_IN_USE` (ese aparato ya está abierto en esta máquina).
+hay cadena guardada), `TUNNEL_KEY_IN_USE` (ese aparato ya está abierto en esta máquina),
+`TUNNEL_NO_ACCOUNT` (no se pudo crear la cuenta propia: el proxio no contestó) y
+`TUNNEL_OLD_IDENTITY` (la identidad sin bóveda es de la 0.5.7 o anterior y ya no sirve: hay que
+emparejar el túnel o borrar su carpeta, y la dirección cambia).
 
 ## Cómo viajan los datos
 
@@ -98,7 +103,7 @@ el relay). Un agente anterior a 0.5.0 sigue funcionando con el formato viejo (JS
 
 ## Notas
 - Quien tenga la URL puede mandarle peticiones: es un tool de dev/testing.
-- Payload **limitado a 1 MB** por request/response; timeout 30 s.
+- Tope de **50 MB** por request/response; 30 s sin datos cortan el pedido.
 - Reconecta solo si el WebSocket se cae, y trae la cadena fresca antes de cada intento.
 
 MIT · parte de Dotrino.
